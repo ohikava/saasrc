@@ -1,0 +1,36 @@
+# SASRec on Amazon Beauty (5-core). Short, sparse sequences -> heavier dropout.
+# Paper reference (sampled-100): HR@10 ~ 0.49, NDCG@10 ~ 0.34.
+# NOTE: the loader is provided but no runs are shipped; verify the download URL first
+#   (Amazon re-hosts these files periodically): see recsys/data/download.py --url.
+model:
+  name: sasrec
+  d_model: 50
+  n_blocks: 2
+  n_heads: 1
+  dropout: 0.5
+
+data:
+  dataset: amazon-beauty
+  maxlen: 50
+  batch_size: 128
+
+train:
+  epochs: 200
+  lr: 0.001
+  weight_decay: 0.0
+  n_neg: 1
+  eval_every: 20
+  patience: 40
+  device: auto
+  seed: 42
+
+loss:
+  name: bce
+
+negatives:
+  name: uniform
+  alpha: 0.75
+
+eval:
+  n_neg: 100
+  ks: [5, 10]

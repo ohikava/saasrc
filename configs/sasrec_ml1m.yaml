@@ -1,0 +1,34 @@
+# SASRec on MovieLens-1M. Hyperparameters follow Kang & McAuley (2018).
+# Paper reference (sampled-100): HR@10 ~ 0.82, NDCG@10 ~ 0.59.
+model:
+  name: sasrec
+  d_model: 50
+  n_blocks: 2
+  n_heads: 1
+  dropout: 0.2
+
+data:
+  dataset: ml-1m
+  maxlen: 200
+  batch_size: 128
+
+train:
+  epochs: 200
+  lr: 0.001
+  weight_decay: 0.0
+  n_neg: 1            # BCE uses a single negative per position
+  eval_every: 20
+  patience: 40
+  device: auto
+  seed: 42
+
+loss:
+  name: bce          # bce | bpr | sampled_softmax | full_softmax
+
+negatives:
+  name: uniform      # uniform | popularity | in-batch
+  alpha: 0.75
+
+eval:
+  n_neg: 100
+  ks: [5, 10]

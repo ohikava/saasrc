@@ -1,0 +1,36 @@
+# Bert4Rec on MovieLens-1M (Sun et al., 2019). Bidirectional masked-LM (Cloze).
+# Paper reference (sampled-100): HR@10 ~ 0.69, NDCG@10 ~ 0.48.
+# Bert4Rec typically needs more epochs than SASRec to converge.
+model:
+  name: bert4rec
+  d_model: 64
+  n_blocks: 2
+  n_heads: 2
+  dropout: 0.2
+  mask_prob: 0.2
+
+data:
+  dataset: ml-1m
+  maxlen: 200
+  batch_size: 128
+
+train:
+  epochs: 300
+  lr: 0.001
+  weight_decay: 0.0
+  n_neg: 1
+  eval_every: 20
+  patience: 60
+  device: auto
+  seed: 42
+
+loss:
+  name: full_softmax   # Bert4Rec's Cloze objective is softmax over the catalogue
+
+negatives:
+  name: uniform        # unused by full_softmax; kept for config uniformity
+  alpha: 0.75
+
+eval:
+  n_neg: 100
+  ks: [5, 10]

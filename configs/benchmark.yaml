@@ -1,0 +1,12 @@
+# Negative-sampling x ranking-loss grid for SASRec on MovieLens-1M.
+# Each cell trains the SAME architecture; only the sampler and loss change.
+base_config: configs/sasrec_ml1m.yaml
+
+# Default training length for a full benchmark; override on the CLI (--epochs).
+epochs: 100
+
+# Negatives drawn per position for the ranking losses (bce always uses 1).
+n_neg_for_ranking: 100
+
+negatives: [uniform, popularity, in-batch]
+losses: [bce, bpr, sampled_softmax]

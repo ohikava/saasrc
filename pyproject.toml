@@ -1,0 +1,26 @@
+[project]
+name = "recsys-from-scratch"
+version = "0.1.0"
+description = "SASRec & Bert4Rec from scratch in pure PyTorch, with a negative-sampling and ranking-loss benchmark"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
